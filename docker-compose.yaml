@@ -6,7 +6,7 @@ services:
     restart: unless-stopped
     network_mode: "host"
     volumes:
-      - ./configs/caddy:/etc/caddy:ro
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - ./data/caddy/data:/data
       - ./data/caddy/config:/config
 
@@ -147,6 +147,6 @@ services:
     ports:
       - "6800:6800"
     volumes:
-      - ./configs/aria2/aria2.conf:/etc/aria2/aria2.conf:ro
+      - ./aria2/aria2.conf:/etc/aria2/aria2.conf:ro
       - ./secrets/aria2_token:/run/secrets/aria2_token:ro
       - /mnt/storage/downloads/aria2:/downloads
