@@ -1,12 +1,12 @@
 services:
   caddy:
-    build: ./imges/caddy
+    build: ./services/caddy
     container_name: caddy
     user: "1000:1000"
     restart: unless-stopped
     network_mode: "host"
     volumes:
-      - ./configs/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./services/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - ./data/caddy/data:/data
       - ./data/caddy/config:/config
 
@@ -38,7 +38,7 @@ services:
     environment:
       - INIT_ASSETS=1
     volumes:
-      - ./configs/homer:/www/assets:ro
+      - ./services/homer:/www/assets:ro
 
   beszel:
     image: henrygd/beszel:0.21.2
@@ -141,13 +141,13 @@ services:
       - /mnt/storage2/downloads/torrents/sonarr:/data/downloads/torrents/sonarr
 
   aria2:
-    build: ./imges/aria2
+    build: ./services/aria2
     container_name: aria2
     restart: unless-stopped
     ports:
       - "6800:6800"
     volumes:
-      - ./configs/aria2/aria2.conf:/etc/aria2/aria2.conf:ro
+      - ./services/aria2/aria2.conf:/etc/aria2/aria2.conf:ro
       - ./secrets/aria2_token:/run/secrets/aria2_token:ro
       - /mnt/storage/downloads/aria2:/downloads
 
