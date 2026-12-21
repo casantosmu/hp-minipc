@@ -1,12 +1,12 @@
 services:
   caddy:
-    build: ./caddy
+    build: ./imges/caddy
     container_name: caddy
     user: "1000:1000"
     restart: unless-stopped
     network_mode: "host"
     volumes:
-      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./configs/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - ./data/caddy/data:/data
       - ./data/caddy/config:/config
 
@@ -141,13 +141,13 @@ services:
       - /mnt/storage2/downloads/torrents/sonarr:/data/downloads/torrents/sonarr
 
   aria2:
-    build: ./aria2
+    build: ./imges/aria2
     container_name: aria2
     restart: unless-stopped
     ports:
       - "6800:6800"
     volumes:
-      - ./aria2/aria2.conf:/etc/aria2/aria2.conf:ro
+      - ./configs/aria2/aria2.conf:/etc/aria2/aria2.conf:ro
       - ./secrets/aria2_token:/run/secrets/aria2_token:ro
       - /mnt/storage/downloads/aria2:/downloads
 
